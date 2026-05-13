@@ -1,0 +1,112 @@
+{
+  "summary": "SG90 hardware-PWM worker: datasheet 1000\u20132000 \u00b5s over 0\u2013180\u00b0, palette 30\u2013150\u00b0.",
+  "gpio_to_pwm": [
+    {
+      "gpio": 0,
+      "slice": 0,
+      "channel": "A"
+    },
+    {
+      "gpio": 1,
+      "slice": 0,
+      "channel": "B"
+    },
+    {
+      "gpio": 2,
+      "slice": 1,
+      "channel": "A"
+    },
+    {
+      "gpio": 3,
+      "slice": 1,
+      "channel": "B"
+    },
+    {
+      "gpio": 4,
+      "slice": 2,
+      "channel": "A"
+    },
+    {
+      "gpio": 5,
+      "slice": 2,
+      "channel": "B"
+    },
+    {
+      "gpio": 6,
+      "slice": 3,
+      "channel": "A"
+    },
+    {
+      "gpio": 7,
+      "slice": 3,
+      "channel": "B"
+    },
+    {
+      "gpio": 8,
+      "slice": 4,
+      "channel": "A"
+    },
+    {
+      "gpio": 9,
+      "slice": 4,
+      "channel": "B"
+    },
+    {
+      "gpio": 10,
+      "slice": 5,
+      "channel": "A"
+    },
+    {
+      "gpio": 11,
+      "slice": 5,
+      "channel": "B"
+    },
+    {
+      "gpio": 12,
+      "slice": 6,
+      "channel": "A"
+    },
+    {
+      "gpio": 13,
+      "slice": 6,
+      "channel": "B"
+    },
+    {
+      "gpio": 14,
+      "slice": 7,
+      "channel": "A"
+    },
+    {
+      "gpio": 15,
+      "slice": 7,
+      "channel": "B"
+    }
+  ],
+  "angle_palette_us": [
+    {
+      "angle_idx": 0,
+      "deg": 30,
+      "pulse_us": 1167
+    },
+    {
+      "angle_idx": 1,
+      "deg": 60,
+      "pulse_us": 1333
+    },
+    {
+      "angle_idx": 2,
+      "deg": 90,
+      "pulse_us": 1500
+    },
+    {
+      "angle_idx": 3,
+      "deg": 120,
+      "pulse_us": 1667
+    },
+    {
+      "angle_idx": 4,
+      "deg": 150,
+      "pulse_us": 1833
+    }
+  ]
+}

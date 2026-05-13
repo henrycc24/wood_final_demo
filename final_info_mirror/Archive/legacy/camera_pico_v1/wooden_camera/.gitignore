@@ -1,0 +1,9 @@
+build/
+.vscode/
+__pycache__/
+*.pyc
+.DS_Store
+*.uf2
+*.elf
+*.bin
+*.map

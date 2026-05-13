@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wooden Mirror</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="toast"></div>
+
+  <header>
+    <h1>Wooden Mirror</h1>
+    <div class="conn">
+      <span id="dot" class="dot"></span>
+      <span id="conn-text">Disconnected</span>
+      <button id="reconnect" class="btn">Reconnect</button>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="cells">Cells</button>
+    <button class="tab" data-tab="patterns">Patterns</button>
+    <button class="tab" data-tab="sweep">Sweep</button>
+    <button class="tab" data-tab="camera">Camera</button>
+    <button class="tab" data-tab="status">Status</button>
+  </nav>
+
+  <main>
+    <!-- ───── CELLS ───── -->
+    <section id="tab-cells" class="tab-pane active">
+      <p class="hint">Tap a cell, pick an angle. Default = 90&deg;.</p>
+      <div class="grid" id="grid"></div>
+      <div class="palette" id="palette"></div>
+      <div class="row">
+        <button class="btn" id="btn-default">All to 90&deg;</button>
+        <button class="btn" id="btn-fill-min">All to 30&deg;</button>
+        <button class="btn" id="btn-fill-max">All to 150&deg;</button>
+      </div>
+      <p class="status-line" id="cells-status">Selected: row 0, col 0 &mdash; angle 90&deg;</p>
+    </section>
+
+    <!-- ───── PATTERNS ───── -->
+    <section id="tab-patterns" class="tab-pane">
+      <p class="hint">Live patterns run on the controller &mdash; no per-frame traffic over the AP.</p>
+      <div class="row">
+        <button class="btn primary" data-pattern="wave">Diagonal Wave</button>
+        <button class="btn primary" data-pattern="gradient">Gradient Descent</button>
+        <button class="btn primary" data-pattern="ripple">Ripple</button>
+        <button class="btn primary" data-pattern="checker">Checker Flash</button>
+        <button class="btn danger" data-pattern="stop">Stop</button>
+      </div>
+      <p class="hint">Speed:</p>
+      <input type="range" id="pattern-speed" min="50" max="1000" value="200" step="50">
+      <span id="pattern-speed-label">200 ms / step</span>
+    </section>
+
+    <!-- ───── SWEEP ───── -->
+    <section id="tab-sweep" class="tab-pane">
+      <p class="hint">One servo at a time, full 30&deg;&ndash;150&deg; range (five steps), in column order: (col0,row0..7), (col1,row0..7), ...</p>
+      <div class="row">
+        <button class="btn primary" id="btn-sweep-on">Start Sweep</button>
+        <button class="btn danger" id="btn-sweep-off">Stop Sweep</button>
+      </div>
+      <p class="status-line" id="sweep-status">Sweep idle.</p>
+    </section>
+
+    <!-- ───── CAMERA ───── -->
+    <section id="tab-camera" class="tab-pane">
+      <p class="hint">Camera frames are pulled directly from the camera Pico (it joins the same AP). Controller stays light.</p>
+      <div class="row">
+        <input type="text" id="cam-ip" placeholder="Camera IP (e.g. 192.168.4.2)" value="192.168.4.2">
+        <button class="btn primary" id="cam-connect">Connect Camera</button>
+        <button class="btn danger" id="cam-disconnect">Disconnect</button>
+      </div>
+      <div class="cam-wrap">
+        <img id="cam-stream" alt="(camera disconnected)">
+      </div>
+      <div class="row">
+        <label>Brightness <input type="range" id="cam-brightness" min="-100" max="100" value="0"></label>
+        <label>Contrast <input type="range" id="cam-contrast" min="-100" max="100" value="0"></label>
+      </div>
+      <div class="row">
+        <label><input type="checkbox" id="cam-autosend" checked> Auto-send to mirror</label>
+        <label>FPS <input type="range" id="cam-fps" min="1" max="10" value="3"> <span id="cam-fps-label">3</span></label>
+        <button class="btn" id="cam-send-once">Send one frame</button>
+      </div>
+      <div class="grid small" id="cam-preview"></div>
+    </section>
+
+    <!-- ───── STATUS ───── -->
+    <section id="tab-status" class="tab-pane">
+      <div class="row">
+        <button class="btn" id="btn-scan">Scan Workers</button>
+        <button class="btn" id="btn-status">Refresh Status</button>
+        <button class="btn" id="btn-blink">Blink All Workers</button>
+      </div>
+      <pre id="status-out">No status yet.</pre>
+      <div class="workers" id="workers"></div>
+    </section>
+  </main>
+
+  <footer>
+    <span>v1.0</span>
+    <span id="footer-grid"></span>
+  </footer>
+
+  <script src="image_processor.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

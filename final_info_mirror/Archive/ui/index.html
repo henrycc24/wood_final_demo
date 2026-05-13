@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Wooden Mirror Core</title>
+  <meta name="description" content="Control panel for the Wooden Mirror 8x8 servo grid.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Toast notification -->
+  <div id="toast" role="alert" aria-live="polite"></div>
+
+  <!-- Ambient background blobs -->
+  <div class="ambient-blob blob-1"></div>
+  <div class="ambient-blob blob-2"></div>
+
+  <div class="app-container">
+    <header id="app-header" class="glass-panel">
+      <div class="header-left">
+        <div class="logo-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <rect x="2" y="2" width="8" height="8" rx="2" fill="url(#grad1)"/>
+            <rect x="14" y="2" width="8" height="8" rx="2" fill="url(#grad1)" opacity="0.6"/>
+            <rect x="2" y="14" width="8" height="8" rx="2" fill="url(#grad1)" opacity="0.6"/>
+            <rect x="14" y="14" width="8" height="8" rx="2" fill="url(#grad1)" opacity="0.3"/>
+            <defs>
+              <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#00f2fe" />
+                <stop offset="100%" stop-color="#4facfe" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <h1>Wooden Mirror</h1>
+      </div>
+      <div class="conn-status" id="conn-status">
+        <span class="conn-dot" id="conn-dot"></span>
+        <span class="conn-label" id="conn-label">Connecting…</span>
+      </div>
+    </header>
+
+    <nav class="tab-bar glass-panel" id="tab-bar" role="tablist">
+      <button class="tab-btn active" data-tab="live" role="tab" aria-selected="true">
+        <span class="tab-icon">✧</span> Live Control
+      </button>
+      <button class="tab-btn" data-tab="patterns" role="tab" aria-selected="false">
+        <span class="tab-icon">❖</span> Patterns
+      </button>
+      <button class="tab-btn" data-tab="camera" role="tab" aria-selected="false">
+        <span class="tab-icon">📷</span> Camera
+      </button>
+      <button class="tab-btn" data-tab="system" role="tab" aria-selected="false">
+        <span class="tab-icon">⚙</span> System
+      </button>
+    </nav>
+
+    <main id="main-content">
+      
+      <!-- ═══ LIVE TAB ═══ -->
+      <section id="tab-live" class="tab-pane active" role="tabpanel">
+        <div class="card glass-panel">
+          <div class="card-header">
+            <h2>Interactive Matrix</h2>
+            <span class="badge pulse-badge" id="sweep-status-badge">Idle</span>
+          </div>
+          
+          <div class="grid-container">
+            <div class="grid" id="grid-live"></div>
+          </div>
+          
+          <div class="palette-section">
+            <div class="palette" id="palette"></div>
+          </div>
+          
+          <div class="action-row">
+            <button class="btn btn-primary" id="btn-default">Reset (90°)</button>
+            <button class="btn btn-outline" id="btn-fill-min">Close (−30°)</button>
+            <button class="btn btn-outline" id="btn-fill-max">Open (150°)</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══ PATTERNS TAB ═══ -->
+      <section id="tab-patterns" class="tab-pane" role="tabpanel">
+        <div class="card glass-panel">
+          <div class="card-header">
+            <h2>Hardware Patterns</h2>
+            <span class="badge info">Local to Controller</span>
+          </div>
+          <div class="pattern-grid">
+            <button class="btn btn-pattern" data-pattern="wave">
+              <span class="pattern-icon">🌊</span> Wave
+            </button>
+            <button class="btn btn-pattern" data-pattern="gradient">
+              <span class="pattern-icon">🌈</span> Gradient
+            </button>
+            <button class="btn btn-pattern" data-pattern="gradwave">
+              <span class="pattern-icon">〰️</span> Grad wave
+            </button>
+            <button class="btn btn-pattern" data-pattern="ripple">
+              <span class="pattern-icon">💧</span> Ripple
+            </button>
+            <button class="btn btn-pattern" data-pattern="checker">
+              <span class="pattern-icon">♟</span> Checker
+            </button>
+            <button class="btn btn-pattern" data-pattern="march">
+              <span class="pattern-icon">▶▶</span> March (cols)
+            </button>
+            <button class="btn btn-pattern" data-pattern="march-row">
+              <span class="pattern-icon">▼▼</span> March (rows)
+            </button>
+            <button class="btn btn-pattern" data-pattern="march-diag">
+              <span class="pattern-icon">◆</span> March (diag)
+            </button>
+            <button class="btn btn-danger" data-pattern="stop">
+              <span class="pattern-icon">⏹</span> Stop
+            </button>
+          </div>
+        </div>
+
+        <div class="card glass-panel">
+          <div class="card-header">
+            <h2>Sweep Test</h2>
+          </div>
+          <p class="hint">Sweeps one servo at a time to verify hardware response.</p>
+          <div class="action-row">
+            <button class="btn btn-primary" id="btn-sweep-on">Start Sweep</button>
+            <button class="btn btn-danger" id="btn-sweep-off">Stop Sweep</button>
+          </div>
+          <div class="speed-control">
+            <label>Sweep / Pattern Delay</label>
+            <input type="range" id="pattern-speed" min="50" max="1000" value="200" step="50" class="range-slider">
+            <div class="speed-labels">
+              <span>Fast</span>
+              <span id="speed-value" class="speed-current">200ms</span>
+              <span>Slow</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══ CAMERA TAB ═══ -->
+      <section id="tab-camera" class="tab-pane" role="tabpanel">
+        <div class="card glass-panel">
+          <div class="card-header">
+            <h2>Camera Bridge</h2>
+            <span class="badge accent">Via controller</span>
+          </div>
+          <p class="hint">Preview uses <code>/api/cam/info</code> and <code>/api/cam/snapshot</code> on this Pico so your phone only talks to <code>192.168.4.1</code>; the controller fetches the camera (avoids blocked STA-to-STA paths). Enter the camera IP (optional <code>host:port</code>). First STA on the AP is often <code>192.168.4.2</code>.</p>
+          
+          <div class="cam-connect-row">
+            <input type="text" id="cam-ip" placeholder="IP (e.g. 192.168.4.2)" value="192.168.4.2" class="text-input">
+            <button class="btn btn-primary" id="cam-connect">Connect</button>
+            <button class="btn btn-danger" id="cam-disconnect">Stop</button>
+          </div>
+          
+          <div class="cam-wrap" id="cam-wrap">
+            <img id="cam-stream" alt="Camera preview">
+            <div class="cam-placeholder" id="cam-placeholder">
+              <div class="placeholder-icon">📷</div>
+              <span>No active stream</span>
+            </div>
+          </div>
+          
+          <div class="cam-controls">
+            <label class="control-label">Brightness
+              <input type="range" id="cam-brightness" min="-100" max="100" value="0" class="range-slider">
+            </label>
+            <label class="control-label">Contrast
+              <input type="range" id="cam-contrast" min="-100" max="100" value="0" class="range-slider">
+            </label>
+          </div>
+
+          <div class="cam-send-controls">
+            <label class="toggle-label">
+              <input type="checkbox" id="cam-autosend" checked>
+              <span class="toggle-track"><span class="toggle-thumb"></span></span>
+              Auto-send
+            </label>
+            <label class="control-label inline">FPS
+              <input type="range" id="cam-fps" min="1" max="10" value="2" class="range-slider sm">
+              <span id="cam-fps-label">2</span>
+            </label>
+            <button class="btn btn-outline" id="cam-send-once">Send Once</button>
+          </div>
+          
+          <div class="grid small-grid" id="cam-preview"></div>
+        </div>
+      </section>
+
+      <!-- ═══ SYSTEM TAB ═══ -->
+      <section id="tab-system" class="tab-pane" role="tabpanel">
+        <div class="card glass-panel">
+          <div class="card-header">
+            <h2>Telemetry</h2>
+            <span class="badge" id="status-mode-badge">mode: stop</span>
+          </div>
+          <div class="action-row">
+            <button class="btn btn-outline" id="btn-scan">Scan Workers</button>
+            <button class="btn btn-outline" id="btn-status">Refresh</button>
+            <button class="btn btn-outline" id="btn-blink">Blink All</button>
+            <button class="btn btn-outline" id="btn-reconnect">Reconnect WS</button>
+          </div>
+        </div>
+
+        <div class="card glass-panel">
+          <h3>I2C Worker Nodes</h3>
+          <div class="workers-grid" id="workers-grid"></div>
+        </div>
+
+        <div class="card glass-panel log-card">
+          <h3>Event Log</h3>
+          <pre id="status-log" class="status-log">System initialized…</pre>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="image_processor.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+.DS_Store
+.pytest_cache/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+
+# Build outputs (regenerate locally)
+build/

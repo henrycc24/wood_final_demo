@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wooden Mirror</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="toast"></div>
+
+  <header>
+    <h1>Wooden Mirror</h1>
+    <div id="conn">
+      <span id="dot" class="dot"></span>
+      <span id="conn-text">connecting…</span>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="live">Live</button>
+    <button class="tab" data-tab="patterns">Patterns</button>
+    <button class="tab" data-tab="sweep">Sweep</button>
+  </nav>
+
+  <section id="tab-live" class="panel active">
+    <div class="row">
+      <button id="btn-cam" class="big off">Connect Camera</button>
+      <button id="btn-reset" class="ghost">Reset to 90°</button>
+    </div>
+    <p class="hint">Servos start at 90°. Press <b>Connect Camera</b> to start mirroring the live feed; press again to disconnect.</p>
+    <div id="cam-status-row" class="row">
+      <span class="pill" id="cam-status">Camera: off</span>
+      <span class="pill" id="frames-status">Frames: 0</span>
+    </div>
+    <div id="grid-live" class="grid"></div>
+    <div id="legend" class="legend"></div>
+    <pre id="status">awaiting status…</pre>
+  </section>
+
+  <section id="tab-patterns" class="panel">
+    <div class="row wrap">
+      <button data-pat="off">All 90°</button>
+      <button data-pat="bright">All 30°</button>
+      <button data-pat="dark">All 150°</button>
+      <button data-pat="checker">Checkerboard</button>
+      <button data-pat="gradient">Static Gradient</button>
+      <button data-pat="random">Random</button>
+      <button data-pat="anim-wave" class="accent">▶ Diagonal Wave</button>
+      <button data-pat="anim-gradient" class="accent">▶ Sliding Gradient</button>
+      <button data-pat="anim-ripple" class="accent">▶ Ripple</button>
+      <button data-pat="stop" class="warn">⏹ Stop animation</button>
+    </div>
+    <p class="hint">Animations send a fresh 8×8 grid every 100 ms over WebSocket.</p>
+    <div id="grid-patterns" class="grid clickable"></div>
+    <div class="legend"></div>
+  </section>
+
+  <section id="tab-sweep" class="panel">
+    <div class="row">
+      <button id="btn-sweep-start" class="big">▶ Run per-servo sweep</button>
+      <button id="btn-sweep-stop" class="ghost">⏹ Stop</button>
+    </div>
+    <div class="row">
+      <label>Step delay
+        <input id="sweep-speed" type="range" min="50" max="1000" step="50" value="200">
+        <span id="sweep-speed-val">200 ms</span>
+      </label>
+    </div>
+    <p class="hint">Visits every cell column-major (col 0 row 0 → row 7 → col 1 row 0 …) and cycles each cell through 30°→60°→90°→120°→150°→90°.</p>
+    <div id="grid-sweep" class="grid"></div>
+    <div class="legend"></div>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>

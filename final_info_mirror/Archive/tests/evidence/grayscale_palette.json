@@ -1,0 +1,93 @@
+{
+  "palette_degrees": [
+    -30,
+    0,
+    30,
+    60,
+    90,
+    120,
+    150
+  ],
+  "table": [
+    {
+      "gray": 0,
+      "angle_idx": 6,
+      "angle_deg": 150
+    },
+    {
+      "gray": 16,
+      "angle_idx": 6,
+      "angle_deg": 150
+    },
+    {
+      "gray": 32,
+      "angle_idx": 5,
+      "angle_deg": 120
+    },
+    {
+      "gray": 48,
+      "angle_idx": 5,
+      "angle_deg": 120
+    },
+    {
+      "gray": 64,
+      "angle_idx": 5,
+      "angle_deg": 120
+    },
+    {
+      "gray": 80,
+      "angle_idx": 5,
+      "angle_deg": 120
+    },
+    {
+      "gray": 96,
+      "angle_idx": 4,
+      "angle_deg": 90
+    },
+    {
+      "gray": 112,
+      "angle_idx": 4,
+      "angle_deg": 90
+    },
+    {
+      "gray": 128,
+      "angle_idx": 4,
+      "angle_deg": 90
+    },
+    {
+      "gray": 144,
+      "angle_idx": 4,
+      "angle_deg": 90
+    },
+    {
+      "gray": 160,
+      "angle_idx": 3,
+      "angle_deg": 60
+    },
+    {
+      "gray": 176,
+      "angle_idx": 3,
+      "angle_deg": 60
+    },
+    {
+      "gray": 192,
+      "angle_idx": 3,
+      "angle_deg": 60
+    },
+    {
+      "gray": 208,
+      "angle_idx": 3,
+      "angle_deg": 60
+    },
+    {
+      "gray": 224,
+      "angle_idx": 2,
+      "angle_deg": 30
+    },
+    {
+      "gray": 240,
+      "angle_idx": 2,
+      "angle_deg": 30
+    }
+  ]
+}

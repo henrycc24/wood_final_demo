@@ -1,0 +1,34 @@
+── regenerate ui_assets.h ────────────────────────────────────────────
++ python3 ui/build.py
+wrote /Applications/MAE_5220/wood_mirror_final/final_info_mirror/Archive/controller/ui_assets.h (97637 bytes header, 15764 bytes gzipped UI)
+[OK] regenerate ui_assets.h
+── compile controller (rpipicow) ────────────────────────────────────────────
++ arduino-cli compile --fqbn rp2040:rp2040:rpipicow --output-dir build/controller controller/
+Sketch uses 438808 bytes (20%) of program storage space. Maximum is 2093056 bytes.
+Global variables use 73716 bytes (28%) of dynamic memory, leaving 188428 bytes for local variables. Maximum is 262144 bytes.
+[OK] compile controller (rpipicow)
+── compile worker 0 (rpipicow) ────────────────────────────────────────────
++ arduino-cli compile --fqbn rp2040:rp2040:rpipicow --build-property compiler.cpp.extra_flags=-DWORKER_ID=0 --output-dir build/worker0 worker/
+Sketch uses 333240 bytes (15%) of program storage space. Maximum is 2093056 bytes.
+Global variables use 71232 bytes (27%) of dynamic memory, leaving 190912 bytes for local variables. Maximum is 262144 bytes.
+[OK] compile worker 0 (rpipicow)
+── compile worker 1 (rpipicow) ────────────────────────────────────────────
++ arduino-cli compile --fqbn rp2040:rp2040:rpipicow --build-property compiler.cpp.extra_flags=-DWORKER_ID=1 --output-dir build/worker1 worker/
+Sketch uses 333240 bytes (15%) of program storage space. Maximum is 2093056 bytes.
+Global variables use 71232 bytes (27%) of dynamic memory, leaving 190912 bytes for local variables. Maximum is 262144 bytes.
+[OK] compile worker 1 (rpipicow)
+── compile worker 2 (rpipicow) ────────────────────────────────────────────
++ arduino-cli compile --fqbn rp2040:rp2040:rpipicow --build-property compiler.cpp.extra_flags=-DWORKER_ID=2 --output-dir build/worker2 worker/
+Sketch uses 333240 bytes (15%) of program storage space. Maximum is 2093056 bytes.
+Global variables use 71232 bytes (27%) of dynamic memory, leaving 190912 bytes for local variables. Maximum is 262144 bytes.
+[OK] compile worker 2 (rpipicow)
+── compile worker 3 (rpipicow) ────────────────────────────────────────────
++ arduino-cli compile --fqbn rp2040:rp2040:rpipicow --build-property compiler.cpp.extra_flags=-DWORKER_ID=3 --output-dir build/worker3 worker/
+Sketch uses 333240 bytes (15%) of program storage space. Maximum is 2093056 bytes.
+Global variables use 71232 bytes (27%) of dynamic memory, leaving 190912 bytes for local variables. Maximum is 262144 bytes.
+[OK] compile worker 3 (rpipicow)
+── cmake configure camera ────────────────────────────────────────────
++ cmake -B camera/build -G Ninja -DPICO_BOARD=pico_w camera/
+CMake Error: The current CMakeCache.txt directory /Applications/MAE_5220/wood_mirror_final/final_info_mirror/Archive/camera/build/CMakeCache.txt is different than the directory /Applications/MAE_5220/wood_mirror_final/camera/build where CMakeCache.txt was created. This may result in binaries being created in the wrong place. If you are not sure, reedit the CMakeCache.txt
+CMake Error: The source "/Applications/MAE_5220/wood_mirror_final/final_info_mirror/Archive/camera/CMakeLists.txt" does not match the source "/Applications/MAE_5220/wood_mirror_final/camera/CMakeLists.txt" used to generate cache.  Re-run cmake with a different source directory.
+[FAIL] cmake configure camera

@@ -1,0 +1,56 @@
+{
+  "servo_type": "SG90",
+  "pwm_frequency_hz": 50,
+  "pwm_period_us": 20000,
+  "mapping": [
+    {
+      "palette_idx": 0,
+      "software_deg": -30,
+      "hardware_deg": 0,
+      "pulse_us": 500,
+      "duty_cycle_percent": 2.5
+    },
+    {
+      "palette_idx": 1,
+      "software_deg": 0,
+      "hardware_deg": 30,
+      "pulse_us": 833,
+      "duty_cycle_percent": 4.17
+    },
+    {
+      "palette_idx": 2,
+      "software_deg": 30,
+      "hardware_deg": 60,
+      "pulse_us": 1167,
+      "duty_cycle_percent": 5.83
+    },
+    {
+      "palette_idx": 3,
+      "software_deg": 60,
+      "hardware_deg": 90,
+      "pulse_us": 1500,
+      "duty_cycle_percent": 7.5
+    },
+    {
+      "palette_idx": 4,
+      "software_deg": 90,
+      "hardware_deg": 120,
+      "pulse_us": 1833,
+      "duty_cycle_percent": 9.16
+    },
+    {
+      "palette_idx": 5,
+      "software_deg": 120,
+      "hardware_deg": 150,
+      "pulse_us": 2167,
+      "duty_cycle_percent": 10.84
+    },
+    {
+      "palette_idx": 6,
+      "software_deg": 150,
+      "hardware_deg": 180,
+      "pulse_us": 2500,
+      "duty_cycle_percent": 12.5
+    }
+  ]
+}

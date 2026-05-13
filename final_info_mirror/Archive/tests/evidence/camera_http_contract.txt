@@ -1,0 +1,5 @@
+=== Camera HTTP contract smoke test ===
+GET http://127.0.0.1:52101/snapshot
+Content-Length: 10294 (expected 10294)
+Magic: b'BM'
+Declared file size (header): 10294

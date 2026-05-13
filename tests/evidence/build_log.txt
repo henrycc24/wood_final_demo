@@ -1,0 +1,112 @@
+── regenerate ui_assets.h ────────────────────────────────────────────
++ python3 ui/build.py
+wrote /Applications/MAE_5220/wood_mirror_final/controller/ui_assets.h (55657 bytes header, 8910 bytes gzipped UI)
+[OK] regenerate ui_assets.h
+── compile controller (rpipico2w) ────────────────────────────────────────────
++ arduino-cli compile --fqbn rp2040:rp2040:rpipico2w --output-dir build/controller controller/
+Sketch uses 424732 bytes (10%) of program storage space. Maximum is 4186112 bytes.
+Global variables use 74536 bytes (14%) of dynamic memory, leaving 449752 bytes for local variables. Maximum is 524288 bytes.
+[OK] compile controller (rpipico2w)
+── compile worker 0 (rpipico) ────────────────────────────────────────────
++ arduino-cli compile --fqbn rp2040:rp2040:rpipico --build-property compiler.cpp.extra_flags=-DWORKER_ID=0 --output-dir build/worker0 worker/
+Sketch uses 66288 bytes (3%) of program storage space. Maximum is 2093056 bytes.
+Global variables use 9220 bytes (3%) of dynamic memory, leaving 252924 bytes for local variables. Maximum is 262144 bytes.
+[OK] compile worker 0 (rpipico)
+── compile worker 1 (rpipico) ────────────────────────────────────────────
++ arduino-cli compile --fqbn rp2040:rp2040:rpipico --build-property compiler.cpp.extra_flags=-DWORKER_ID=1 --output-dir build/worker1 worker/
+Sketch uses 66288 bytes (3%) of program storage space. Maximum is 2093056 bytes.
+Global variables use 9220 bytes (3%) of dynamic memory, leaving 252924 bytes for local variables. Maximum is 262144 bytes.
+[OK] compile worker 1 (rpipico)
+── compile worker 2 (rpipico) ────────────────────────────────────────────
++ arduino-cli compile --fqbn rp2040:rp2040:rpipico --build-property compiler.cpp.extra_flags=-DWORKER_ID=2 --output-dir build/worker2 worker/
+Sketch uses 66288 bytes (3%) of program storage space. Maximum is 2093056 bytes.
+Global variables use 9220 bytes (3%) of dynamic memory, leaving 252924 bytes for local variables. Maximum is 262144 bytes.
+[OK] compile worker 2 (rpipico)
+── compile worker 3 (rpipico) ────────────────────────────────────────────
++ arduino-cli compile --fqbn rp2040:rp2040:rpipico --build-property compiler.cpp.extra_flags=-DWORKER_ID=3 --output-dir build/worker3 worker/
+Sketch uses 66288 bytes (3%) of program storage space. Maximum is 2093056 bytes.
+Global variables use 9220 bytes (3%) of dynamic memory, leaving 252924 bytes for local variables. Maximum is 262144 bytes.
+[OK] compile worker 3 (rpipico)
+── cmake configure camera ────────────────────────────────────────────
++ cmake -B camera/build -G Ninja -DPICO_BOARD=pico_w camera/
+PICO_SDK_PATH is /Users/henry/.pico-sdk/sdk/2.2.0
+Target board (PICO_BOARD) is 'pico_w'.
+Using board configuration from /Users/henry/.pico-sdk/sdk/2.2.0/src/boards/include/boards/pico_w.h
+Pico Platform (PICO_PLATFORM) is 'rp2040'.
+Build type is Release
+TinyUSB available at /Users/henry/.pico-sdk/sdk/2.2.0/lib/tinyusb/hw/bsp/rp2040; enabling build support for USB.
+BTstack available at /Users/henry/.pico-sdk/sdk/2.2.0/lib/btstack
+cyw43-driver available at /Users/henry/.pico-sdk/sdk/2.2.0/lib/cyw43-driver
+Pico W Bluetooth build support available.
+mbedtls available at /Users/henry/.pico-sdk/sdk/2.2.0/lib/mbedtls
+lwIP available at /Users/henry/.pico-sdk/sdk/2.2.0/lib/lwip
+Pico W Wi-Fi build support available.
+Using picotool from /Users/henry/.pico-sdk/picotool/2.2.0/picotool/picotool
+-- Configuring done (0.3s)
+-- Generating done (0.1s)
+-- Build files have been written to: /Applications/MAE_5220/wood_mirror_final/camera/build
+[OK] cmake configure camera
+── ninja build camera ────────────────────────────────────────────
++ cmake --build camera/build
+ninja: no work to do.
+[OK] ninja build camera
+── pytest unit + simulated end-to-end ────────────────────────────────────────────
++ python3 -m pytest -v tests/
+============================= test session starts ==============================
+platform darwin -- Python 3.9.6, pytest-8.4.2, pluggy-1.6.0 -- /Library/Developer/CommandLineTools/usr/bin/python3
+cachedir: .pytest_cache
+rootdir: /Applications/MAE_5220/wood_mirror_final
+plugins: asyncio-1.2.0
+asyncio: mode=strict, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 40 items
+
+tests/test_camera_assets.py::test_ui_assets_header_present_and_recent PASSED [  2%]
+tests/test_camera_assets.py::test_ui_index_referenced_in_assets PASSED   [  5%]
+tests/test_camera_assets.py::test_bmp_layout_matches_browser_expectation PASSED [  7%]
+tests/test_camera_assets.py::test_camera_firmware_constants_match_palette PASSED [ 10%]
+tests/test_camera_assets.py::test_controller_default_constant_matches_python PASSED [ 12%]
+tests/test_e2e_simulated.py::test_default_brings_panel_to_90 PASSED      [ 15%]
+tests/test_e2e_simulated.py::test_set_one_cell_only_touches_one_worker PASSED [ 17%]
+tests/test_e2e_simulated.py::test_full_binary_frame_dispatches_to_all_workers PASSED [ 20%]
+tests/test_e2e_simulated.py::test_pattern_wave_drives_all_workers_each_step PASSED [ 22%]
+tests/test_e2e_simulated.py::test_sweep_lights_one_cell_at_a_time PASSED [ 25%]
+tests/test_e2e_simulated.py::test_blink_command_propagates_to_all_workers PASSED [ 27%]
+tests/test_e2e_simulated.py::test_full_pipeline_evidence_capture PASSED  [ 30%]
+tests/test_image_to_angles.py::test_all_white_image_yields_white_grid PASSED [ 32%]
+tests/test_image_to_angles.py::test_all_black_image_yields_black_grid PASSED [ 35%]
+tests/test_image_to_angles.py::test_horizontal_gradient PASSED           [ 37%]
+tests/test_image_to_angles.py::test_only_5_levels_used PASSED            [ 40%]
+tests/test_patterns.py::test_wave_uses_only_palette_indices PASSED       [ 42%]
+tests/test_patterns.py::test_gradient_diagonal PASSED                    [ 45%]
+tests/test_patterns.py::test_checker_alternates PASSED                   [ 47%]
+tests/test_patterns.py::test_sweep_visits_every_cell_and_every_angle PASSED [ 50%]
+tests/test_protocol.py::test_palette_layout PASSED                       [ 52%]
+tests/test_protocol.py::test_xor_checksum_known_values PASSED            [ 55%]
+tests/test_protocol.py::test_encode_set_one_round_trip PASSED            [ 57%]
+tests/test_protocol.py::test_encode_set_col_length_and_checksum PASSED   [ 60%]
+tests/test_protocol.py::test_encode_set_all_returns_two_column_frames PASSED [ 62%]
+tests/test_protocol.py::test_encode_ping_and_blink PASSED                [ 65%]
+tests/test_protocol.py::test_grid_to_worker_payload_layout PASSED        [ 67%]
+tests/test_protocol.py::test_cell_to_worker_address PASSED               [ 70%]
+tests/test_protocol.py::test_grid_to_binary_frame PASSED                 [ 72%]
+tests/test_protocol.py::test_grayscale_to_angle_5_levels PASSED          [ 75%]
+tests/test_protocol.py::test_full_palette_table PASSED                   [ 77%]
+tests/test_servo_bank_pwm.py::test_endpoints_match_old_servo_attach_range PASSED [ 80%]
+tests/test_servo_bank_pwm.py::test_palette_pulse_widths_in_range_and_monotonic PASSED [ 82%]
+tests/test_servo_bank_pwm.py::test_invalid_angle_index_falls_back_to_default PASSED [ 85%]
+tests/test_servo_bank_pwm.py::test_all_16_gpios_map_to_unique_pwm_channels PASSED [ 87%]
+tests/test_servo_bank_pwm.py::test_gpio_to_slice_matches_pico_sdk_table PASSED [ 90%]
+tests/test_servo_bank_pwm.py::test_cpp_source_uses_hardware_pwm_not_servo_library PASSED [ 92%]
+tests/test_servo_bank_pwm.py::test_cpp_pulse_formula_matches_python_mirror PASSED [ 95%]
+tests/test_servo_bank_pwm.py::test_cpp_pwm_period_is_50hz PASSED         [ 97%]
+tests/test_servo_bank_pwm.py::test_write_evidence_table PASSED           [100%]
+
+============================== 40 passed in 0.08s ==============================
+[OK] pytest unit + simulated end-to-end
+──────── artifacts ────────
+  build/controller/controller.ino.uf2  (888832 bytes)
+  build/worker0/worker.ino.uf2  (166400 bytes)
+  build/worker1/worker.ino.uf2  (166400 bytes)
+  build/worker2/worker.ino.uf2  (166400 bytes)
+  build/worker3/worker.ino.uf2  (166400 bytes)
+  camera/build/camera_firmware.uf2  (695296 bytes)
