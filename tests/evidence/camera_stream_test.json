@@ -1,0 +1,25 @@
+{
+  "camera_ip": "192.168.4.16",
+  "timestamp": "2026-05-13T01:07:20",
+  "tests": {
+    "info": {
+      "endpoint": "/info",
+      "ok": false,
+      "url": "http://192.168.4.16/info",
+      "error": "<urlopen error [Errno 65] No route to host>"
+    },
+    "snapshot": {
+      "endpoint": "/snapshot",
+      "ok": false,
+      "url": "http://192.168.4.16/snapshot",
+      "error": "<urlopen error [Errno 65] No route to host>"
+    },
+    "stream": {
+      "endpoint": "/stream",
+      "ok": false,
+      "url": "http://192.168.4.16/stream",
+      "frames": [],
+      "error": "<urlopen error [Errno 65] No route to host>"
+    }
+  }
+}

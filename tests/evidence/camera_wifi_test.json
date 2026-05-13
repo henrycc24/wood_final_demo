@@ -1,0 +1,29 @@
+{
+  "ok": true,
+  "port": "/dev/cu.usbmodem21301",
+  "ip_address": "192.168.4.16",
+  "connected_at_s": 1.5,
+  "attempts": 2,
+  "http_listening": true,
+  "cam_init": true,
+  "link_status": "UP",
+  "retry_count": 1,
+  "lines": [
+    {
+      "t": 1.5,
+      "line": "[WIFI] connected after 2 attempt(s). IP: 192.168.4.16  link=UP"
+    },
+    {
+      "t": 1.5,
+      "line": "[HTTP] listening on :80 (BMP frame size 10294 bytes)"
+    },
+    {
+      "t": 1.5,
+      "line": "[CAM] init done; entering main loop"
+    },
+    {
+      "t": 2.0,
+      "line": "[STATUS] up=16s reqs=0 bytes=0 stream_clients=0 link=UP ip=192.168.4.16"
+    }
+  ]
+}

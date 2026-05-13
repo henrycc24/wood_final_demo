@@ -21,12 +21,30 @@
 #include "hardware/pio.h"
 
 #include "lwip/ip4_addr.h"
+#include "lwip/netif.h"
 #include "arducam/arducam.h"
 #include "http_server.h"
 
 #define WIFI_SSID     "WoodenMirror"
 #define WIFI_PASSWORD "woodenmirror"
 #define HTTP_PORT     80
+
+static int wifi_link_status(void) {
+    return cyw43_tcpip_link_status(&cyw43_state, CYW43_ITF_STA);
+}
+
+static const char *link_status_str(int s) {
+    switch (s) {
+        case CYW43_LINK_DOWN:    return "DOWN";
+        case CYW43_LINK_JOIN:    return "JOIN";
+        case CYW43_LINK_NOIP:   return "NOIP";
+        case CYW43_LINK_UP:     return "UP";
+        case CYW43_LINK_FAIL:   return "FAIL";
+        case CYW43_LINK_NONET:  return "NONET";
+        case CYW43_LINK_BADAUTH: return "BADAUTH";
+        default:                 return "UNKNOWN";
+    }
+}
 
 #define IMG_W 96
 #define IMG_H 96
@@ -104,7 +122,7 @@ static void downsample_and_crop(void) {
 
 int main() {
     stdio_init_all();
-    sleep_ms(500);
+    sleep_ms(2000);
     printf("\n=== Wooden Mirror Camera Pico ===\n");
 
     if (cyw43_arch_init()) {
@@ -112,15 +130,27 @@ int main() {
         return -1;
     }
     cyw43_arch_enable_sta_mode();
-    printf("[WIFI] joining %s ...\n", WIFI_SSID);
-    while (cyw43_arch_wifi_connect_timeout_ms(WIFI_SSID, WIFI_PASSWORD,
-                                              CYW43_AUTH_WPA2_AES_PSK, 10000) != 0) {
-        printf("[WIFI] retry...\n");
+    printf("[WIFI] joining \"%s\" (auth=WPA2_AES_PSK) ...\n", WIFI_SSID);
+
+    int attempt = 0;
+    int rc;
+    while (true) {
+        attempt++;
+        rc = cyw43_arch_wifi_connect_timeout_ms(WIFI_SSID, WIFI_PASSWORD,
+                                                CYW43_AUTH_WPA2_AES_PSK, 10000);
+        int ls = wifi_link_status();
+        if (rc == 0 && ls == CYW43_LINK_UP) {
+            break;
+        }
+        printf("[WIFI] attempt %d: rc=%d link=%s (%d)\n",
+               attempt, rc, link_status_str(ls), ls);
         cyw43_arch_gpio_put(CYW43_WL_GPIO_LED_PIN, 1); sleep_ms(100);
         cyw43_arch_gpio_put(CYW43_WL_GPIO_LED_PIN, 0); sleep_ms(100);
     }
     cyw43_arch_gpio_put(CYW43_WL_GPIO_LED_PIN, 1);
-    printf("[WIFI] connected. IP: %s\n", ip4addr_ntoa(netif_ip4_addr(netif_default)));
+    const char *ip = ip4addr_ntoa(netif_ip4_addr(netif_default));
+    printf("[WIFI] connected after %d attempt(s). IP: %s  link=%s\n",
+           attempt, ip, link_status_str(wifi_link_status()));
 
     http_server_start(HTTP_PORT);
 
@@ -148,7 +178,6 @@ int main() {
 
     uint32_t last_status = 0;
     while (true) {
-        cyw43_arch_poll();
         heartbeat_tick(to_ms_since_boot(get_absolute_time()));
 
         // Only re-capture if anyone is actually viewing the stream — otherwise
@@ -166,11 +195,14 @@ int main() {
         uint32_t now = to_ms_since_boot(get_absolute_time());
         if (now - last_status > 5000) {
             last_status = now;
-            printf("[STATUS] up=%lus reqs=%lu bytes=%llu stream_clients=%d\n",
+            int ls = wifi_link_status();
+            printf("[STATUS] up=%lus reqs=%lu bytes=%llu stream_clients=%d link=%s ip=%s\n",
                    (unsigned long)(now / 1000),
                    (unsigned long)http_server_request_count(),
                    (unsigned long long)http_server_bytes_sent(),
-                   http_server_has_stream_clients());
+                   http_server_has_stream_clients(),
+                   link_status_str(ls),
+                   ip4addr_ntoa(netif_ip4_addr(netif_default)));
         }
         // Yield briefly so lwIP timers can run.
         sleep_ms(active ? 1 : 50);

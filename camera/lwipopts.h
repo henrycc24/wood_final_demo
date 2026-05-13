@@ -1,11 +1,11 @@
 #ifndef _LWIPOPTS_H
 #define _LWIPOPTS_H
 
-// Common settings used in most pico_w wifi examples (poll variant: NO_SYS=1).
+// threadsafe_background variant: lwIP runs from a timer IRQ so the network
+// stack stays responsive even while the main loop blocks on camera DMA/vsync.
 #define NO_SYS                      1
 #define LWIP_SOCKET                 0
 #define LWIP_COMPAT_SOCKETS         0
-#define LWIP_CORE_OS                0
 #define LWIP_NETCONN                0
 #define LWIP_DNS                    1
 #define LWIP_TCP                    1
@@ -39,5 +39,8 @@
 #define LWIP_NETIF_API              0
 #define HW_CHECKSUM                 1
 #define LWIP_CHECKSUM_CTRL_PER_NETIF 1
+
+// Required by pico_cyw43_arch_lwip_threadsafe_background
+#define CYW43_LWIP                  1
 
 #endif

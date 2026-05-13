@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "port": "/dev/cu.usbmodem21301",
+  "duration_s": 25.0,
+  "total_lines": 2,
+  "keywords": {
+    "boot_banner": false,
+    "wifi_joining": false,
+    "wifi_connected": false,
+    "wifi_retry": true,
+    "http_listening": false,
+    "cam_init": false,
+    "status_line": false
+  },
+  "lines": [
+    {
+      "t": 9.06,
+      "ts": "2026-05-13T00:34:54.399",
+      "line": "[WIFI] retry..."
+    },
+    {
+      "t": 19.15,
+      "ts": "2026-05-13T00:35:04.484",
+      "line": "[WIFI] retry..."
+    }
+  ]
+}

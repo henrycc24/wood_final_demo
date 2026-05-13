@@ -7,3 +7,7 @@ __pycache__/
 
 # Build outputs (regenerate locally)
 build/
+**/build_temp/
+
+# Large local bundles in demo folder (sources live in final_demo_code/)
+final_info_mirror/*.zip

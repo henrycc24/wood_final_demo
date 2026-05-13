@@ -1,0 +1,58 @@
+=== Camera Full Test — Wed May 13 01:04:50 EDT 2026 ===
+[WIFI] Connecting to WoodenMirror (with retries)...
+[WIFI] Attempt 1...
+Failed to join network WoodenMirror.
+Error: -3925  The operation couldn’t be completed. tmpErr[WIFI] Not connected yet (IP: 10.48.217.228), retrying in 5s...
+[WIFI] Attempt 2...
+Failed to join network WoodenMirror.
+Error: -3925  The operation couldn’t be completed. tmpErr[WIFI] Not connected yet (IP: none), retrying in 5s...
+[WIFI] Attempt 3...
+Failed to join network WoodenMirror.
+Error: -3925  The operation couldn’t be completed. tmpErr[WIFI] Not connected yet (IP: 10.48.217.228), retrying in 5s...
+[WIFI] Attempt 4...
+Failed to join network WoodenMirror.
+Error: -3925  The operation couldn’t be completed. tmpErr[WIFI] Not connected yet (IP: none), retrying in 5s...
+[WIFI] Attempt 5...
+[WIFI] Connected! IP: 192.168.4.17
+[WIFI] Checking connectivity...
+[WIFI] Controller reachable at 192.168.4.1
+[WIFI] WARNING: Camera not pingable at 192.168.4.16, trying ARP...
+
+=== Stream Test ===
+
+============================================================
+  Camera Stream Test — 192.168.4.16
+============================================================
+
+[TEST] GET http://192.168.4.16/info
+  ERROR: <urlopen error [Errno 65] No route to host>
+
+[TEST] GET http://192.168.4.16/snapshot
+  ERROR: <urlopen error [Errno 65] No route to host>
+
+[TEST] GET http://192.168.4.16/stream (reading 5 frames)
+  ERROR: <urlopen error [Errno 65] No route to host>
+
+============================================================
+  Results: 0/3 tests passed
+    FAIL: info
+    FAIL: snapshot
+    FAIL: stream
+  Evidence: /Applications/MAE_5220/wood_mirror_final/tests/evidence/camera_stream_test.json
+============================================================
+[WARN] stream test exited with 1
+
+=== Grid Mapping Test ===
+============================================================
+  Camera-to-Grid Mapping Test
+  Camera: 192.168.4.16
+============================================================
+[FETCH] GET http://192.168.4.16/snapshot
+  ERROR: <urlopen error [Errno 65] No route to host>
+
+FAIL: Could not fetch snapshot
+[WARN] grid test exited with 1
+
+=== Tests Complete — Wed May 13 01:07:20 EDT 2026 ===
+Evidence saved in /Applications/MAE_5220/wood_mirror_final/tests/evidence/
+[WIFI] Tests done. Evidence saved.
